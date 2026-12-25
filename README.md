@@ -10,19 +10,19 @@ This repository contains the Flatpak manifest for **Aurynk**.
 This package uses a **hybrid build strategy** to satisfy Flathub requirements while avoiding massive build dependencies:
 
 1.  **Scrcpy:** The C client is built from source (using Meson) to ensure native performance and architecture compatibility. The Java server (`scrcpy-server.jar`) is downloaded as a prebuilt binary because the Android SDK is not available in the Flatpak build environment.
-2.  **ADB:** We use the official Google `platform-tools` binaries.
+2.  **ADB:** x86_64 uses the official Google `platform-tools` binary. Google publishes none for ARM64, so `aarch64` builds `adb` from source (`android-tools`).
 
 ### Architecture Support
-⚠️ **x86_64 Only.**
-Builds for `aarch64` (ARM64) are explicitly disabled in `flathub.json`. This is because Google does not provide standalone `platform-tools` (ADB) binaries for Linux ARM64.
+`x86_64` and `aarch64` (ARM64).
 
 ## 🛠 Building Locally
 
 To test this package locally:
 
 ```bash
-# 1. Install standard Freedesktop SDK
-flatpak install flathub org.freedesktop.Sdk//24.08 org.freedesktop.Platform//24.08
+# 1. Install the GNOME runtime, SDK and Java extension
+git submodule update --init
+flatpak install flathub org.gnome.Platform//51 org.gnome.Sdk//51 org.freedesktop.Sdk.Extension.openjdk21
 
 # 2. Build
 flatpak-builder --force-clean build-dir io.github.IshuSinghSE.aurynk.yml
